@@ -1,0 +1,27 @@
+{
+  "name": "offi-browser",
+  "version": "1.0.0",
+  "description": "Offi — AI-Governed Secure Company Browser (Electron + Tavily + AI) built for Hack the New Year 2027 (Challenge 2: Shadow AI)",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "preview": "node preview-server.js",
+    "build:exe": "npx @electron/packager . Offi --platform=win32 --arch=x64 --no-asar --icon=assets/offi-globe.ico --out=release --overwrite --ignore=\"^/(release|\\.git)\""
+  },
+  "keywords": [
+    "electron",
+    "shadow-ai",
+    "enterprise-browser",
+    "tavily",
+    "nebius",
+    "dlp",
+    "rag"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}

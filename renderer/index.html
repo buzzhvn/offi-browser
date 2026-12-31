@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offi</title>
+  <link rel="icon" type="image/png" href="../assets/offi-globe.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PURE CHROME TOP BAR (84px exact: 38px tabs + 46px toolbar) -->
+  <header class="chrome">
+    <div class="tab-bar">
+      <div class="tabs-list" id="tabs-list"></div>
+      <button class="new-tab-btn" id="btn-new-tab" title="New tab">+</button>
+    </div>
+
+    <div class="nav-bar">
+      <button class="chrome-icon-btn" id="btn-back" title="Click to go back">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="chrome-icon-btn" id="btn-forward" title="Click to go forward">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="chrome-icon-btn" id="btn-reload" title="Reload this page">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+
+      <form class="omnibox-wrap" id="nav-form">
+        <span class="omnibox-icon" id="omnibox-icon" title="Secure workspace">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </span>
+        <input id="omnibox" type="text" placeholder="Search or type a URL" autocomplete="off" spellcheck="false" />
+      </form>
+
+      <!-- Minimal Chrome-style Side Panel icon (collapsed by default) -->
+      <button class="chrome-icon-btn" id="btn-toggle-sidebar" title="Company AI side panel">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+      </button>
+
+      <!-- Chrome Three-Dot Menu (All backend/admin controls live cleanly inside) -->
+      <button class="chrome-icon-btn" id="btn-chrome-menu" title="Customize and control browser">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <span class="menu-dot" id="menu-alert-dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CHROME THREE-DOT MENU -->
+  <div class="chrome-menu hidden" id="chrome-menu">
+    <button class="menu-item" id="menu-new-tab"><span class="menu-item-left">＋ New tab</span></button>
+    <button class="menu-item" id="menu-ai-sidebar"><span class="menu-item-left">✨ Company AI Assistant</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" id="menu-alerts">
+      <span class="menu-item-left">🚨 Security Alerts</span>
+      <span class="menu-pill" id="menu-alert-count" style="display:none;">0</span>
+    </button>
+    <button class="menu-item" id="menu-lab"><span class="menu-item-left">🧪 Safe Testing Lab</span></button>
+    <button class="menu-item" id="menu-rules"><span class="menu-item-left">📜 Rule Book</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" id="menu-settings">
+      <span class="menu-item-left">⚙ API Settings</span>
+      <span class="menu-pill amber" id="menu-api-pill">Demo</span>
+    </button>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <main class="content-stage ntp-mode" id="content-stage"></main>
+
+    <!-- CHROME-STYLE COLLAPSIBLE AI SIDE PANEL -->
+    <aside class="sidebar collapsed" id="ai-sidebar">
+      <div class="sidebar-header">
+        <div>
+          <div class="sidebar-title">
+            Company AI
+            <span class="mode-chip demo" id="sidebar-mode-chip">DEMO</span>
+          </div>
+          <div class="sidebar-sub">Internal assistant · secrets masked locally</div>
+        </div>
+        <button class="chrome-icon-btn" id="btn-close-sidebar" title="Close side panel">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg assistant">
+          Hi! I'm your internal company assistant grounded on Novapay docs. Ask anything here instead of using unapproved external AI tools.
+          <div class="msg-meta">
+            <span class="citation-pill">4 Synthetic Docs</span>
+            <span class="citation-pill">Local DLP ON</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-prompts">
+        <button class="quick-chip" data-q="What is the delayed UPI refund SOP?">UPI Refund SOP</button>
+        <button class="quick-chip" data-q="Which AI tools are approved or blocked?">Approved AI Rules</button>
+        <button class="quick-chip" data-q="What should I do if an API key is exposed?">Secret Exposure</button>
+        <button class="quick-chip" data-q="Is my personal browsing monitored?">Privacy Policy</button>
+      </div>
+
+      <div class="chat-input-wrap">
+        <form class="chat-form" id="chat-form">
+          <textarea id="chat-input" rows="1" placeholder="Ask Company AI…"></textarea>
+          <button class="send-btn" id="chat-send-btn" type="submit">Send</button>
+        </form>
+        <div class="chat-hint">Secrets are redacted locally before sending.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop hidden" id="settings-modal">
+    <div class="modal">
+      <h2>API Keys & Backend Settings</h2>
+      <p class="sub">
+        Stored locally in <code>.env</code>. Leave blank to run in Demo Fallback mode.
+      </p>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label>Tavily API Key (Backend Policy Gatekeeper)</label>
+        <input type="password" id="cfg-tavily" placeholder="tvly-..." />
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Nebius Token Factory API Key (AI Assistant + Risk Classifier)</label>
+        <input type="password" id="cfg-nebius" placeholder="Your Nebius API key" />
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Nebius Base URL</label>
+          <input type="text" id="cfg-base-url" value="https://api.tokenfactory.nebius.com/v1" />
+        </div>
+        <div class="field">
+          <label>Nebius Model ID</label>
+          <input type="text" id="cfg-model" list="nebius-models-list" value="meta-llama/Meta-Llama-3.1-70B-Instruct" />
+          <datalist id="nebius-models-list"></datalist>
+        </div>
+      </div>
+
+      <div class="row-actions" style="margin-top:16px;">
+        <button class="btn sm" id="btn-fetch-models">Fetch Models</button>
+        <span class="spacer"></span>
+        <button class="btn" id="btn-cancel-settings">Cancel</button>
+        <button class="btn primary" id="btn-save-settings">Save & Go Live</button>
+      </div>
+      <p class="small" id="settings-feedback" style="margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <!-- SUBTLE TOASTS (Only shown on real risk blocks/warnings) -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

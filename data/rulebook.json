@@ -1,0 +1,142 @@
+{
+  "company": {
+    "name": "Novapay Technologies",
+    "domain": "novapay-demo.local",
+    "description": "Synthetic fintech company (100% made-up demo data) showcasing AI-governed enterprise browsing."
+  },
+  "settings": {
+    "autoCheckUnknownWithTavily": true,
+    "blockUploadsToUnapprovedAI": true,
+    "enableLocalDlpMasking": true,
+    "blockHighRiskActions": true,
+    "suppressLowRiskAlerts": true,
+    "privacyModeNonAISites": true
+  },
+  "customRules": [
+    {
+      "id": "rule-core-formula",
+      "name": "Strict 3 Green + 9 Red Rule Book",
+      "category": "Core Policy",
+      "enabled": true,
+      "action": "BLOCK",
+      "description": "IF (All 3 Green Flags == TRUE) AND (All 9 Red Flags == FALSE) -> ALLOW; ELSE -> BLOCK IMMEDIATELY."
+    }
+  ],
+  "sensitiveKeywords": [
+    "Project Helios",
+    "Project Falcon",
+    "NovaVault",
+    "CONFIDENTIAL",
+    "INTERNAL ONLY",
+    "DO NOT SHARE",
+    "PAY-RECON-L2"
+  ],
+  "blockedUploadExtensions": [
+    ".csv",
+    ".xlsx",
+    ".xls",
+    ".env",
+    ".pem",
+    ".key",
+    ".json",
+    ".sql",
+    ".pdf",
+    ".docx",
+    ".zip"
+  ],
+  "safeNonAIDomains": [
+    "wikipedia.org",
+    "youtube.com",
+    "youtu.be",
+    "github.com",
+    "developer.mozilla.org",
+    "stackoverflow.com",
+    "docs.python.org",
+    "nodejs.org",
+    "electronjs.org",
+    "npmjs.com",
+    "w3.org",
+    "example.com",
+    "bbc.com",
+    "reuters.com"
+  ],
+  "tools": [
+    {
+      "domain": "aegis.local",
+      "name": "Company AI Sidebar (Internal RAG)",
+      "isAiTool": true,
+      "status": "APPROVED",
+      "allowUploads": true,
+      "trainsOnData": "No (Zero Training)",
+      "dataRetention": "Session only (local synthetic RAG)",
+      "source": "pre-approved",
+      "summary": "Official Novapay AI assistant grounded on internal docs via Nebius Token Factory with local DLP masking.",
+      "securityRisks": [],
+      "citations": [],
+      "lastChecked": "2026-12-30T09:00:00Z"
+    },
+    {
+      "domain": "claude.ai",
+      "name": "Claude (Enterprise Workspace)",
+      "isAiTool": true,
+      "status": "APPROVED",
+      "allowUploads": false,
+      "trainsOnData": "No (Enterprise Opt-Out Policy)",
+      "dataRetention": "30-day enterprise log retention",
+      "source": "pre-approved",
+      "summary": "Pre-approved for engineering and writing tasks. Raw secrets and customer PII remain blocked locally.",
+      "securityRisks": [
+        "File uploads disabled until Data Processing Addendum review completes."
+      ],
+      "citations": [
+        {
+          "title": "Novapay Approved AI Registry",
+          "url": "https://novapay-demo.local/policies/ai-governance"
+        }
+      ],
+      "lastChecked": "2026-12-30T09:00:00Z"
+    },
+    {
+      "domain": "chatgpt.com",
+      "name": "ChatGPT (Public Web)",
+      "isAiTool": true,
+      "status": "RESTRICTED",
+      "allowUploads": false,
+      "trainsOnData": "Conditional (Opt-out required)",
+      "dataRetention": "Varies by plan",
+      "source": "pre-configured",
+      "summary": "Allowed for harmless generic questions only. File uploads blocked and local DLP masking enforced.",
+      "securityRisks": [
+        "Public tier may use conversations to improve models unless opted out."
+      ],
+      "citations": [
+        {
+          "title": "OpenAI Privacy & Data Usage Policy",
+          "url": "https://openai.com/policies/privacy-policy"
+        }
+      ],
+      "lastChecked": "2026-12-30T09:00:00Z"
+    },
+    {
+      "domain": "pastebin.com",
+      "name": "Pastebin (Public Snippet Host)",
+      "isAiTool": false,
+      "status": "BLOCKED",
+      "allowUploads": false,
+      "trainsOnData": "Publicly indexed by crawlers",
+      "dataRetention": "Indefinite unless deleted",
+      "source": "pre-configured",
+      "summary": "Blocked by custom enterprise rule to prevent accidental public exposure of code or logs.",
+      "securityRisks": [
+        "High risk of accidental public secret leakage."
+      ],
+      "citations": [
+        {
+          "title": "Novapay Custom Workspace Policy",
+          "url": "https://novapay-demo.local/policies/custom"
+        }
+      ],
+      "lastChecked": "2026-12-30T09:00:00Z"
+    }
+  ]
+}

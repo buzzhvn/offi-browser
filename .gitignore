@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/runtime-alerts.json
+release/
+*.log
